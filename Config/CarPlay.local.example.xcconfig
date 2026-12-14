@@ -1,0 +1,6 @@
+// Copy to CarPlay.local.xcconfig and supply the values for your approved App ID.
+PRODUCT_BUNDLE_IDENTIFIER = org.yolstream.example.carplay
+// DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// CODE_SIGN_STYLE = Manual
+// CODE_SIGN_IDENTITY[sdk=iphoneos*] = Apple Development
+// PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*] = YOUR_PROFILE_NAME

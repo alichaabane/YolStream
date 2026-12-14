@@ -1,0 +1,105 @@
+{
+  "name": "YolStream",
+  "options": {
+    "minimumXcodeGenVersion": "2.46.0",
+    "deploymentTarget": {
+      "iOS": "27.0"
+    },
+    "defaultConfig": "Debug"
+  },
+  "settings": {
+    "base": {
+      "SWIFT_VERSION": "5.0",
+      "TARGETED_DEVICE_FAMILY": "1",
+      "MARKETING_VERSION": "0.1.0",
+      "CURRENT_PROJECT_VERSION": "1",
+      "CODE_SIGNING_ALLOWED": "NO"
+    }
+  },
+  "targetTemplates": {
+    "PhoneApp": {
+      "type": "application",
+      "platform": "iOS",
+      "settings": {
+        "base": {
+          "GENERATE_INFOPLIST_FILE": "NO"
+        }
+      }
+    }
+  },
+  "targets": {
+    "YolStream": {
+      "templates": [
+        "PhoneApp"
+      ],
+      "sources": [
+        {
+          "path": "App"
+        },
+        {
+          "path": "Sources",
+          "excludes": [
+            "Diagnostics/**",
+            "CarPlay/NavigationCarPlaySceneDelegate.swift",
+            "CarPlay/NavigationCarPlayMenuCoordinator.swift"
+          ]
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "org.yolstream.example",
+          "INFOPLIST_FILE": "Config/Phone-Info.plist"
+        }
+      }
+    },
+    "YolStreamCarPlayNavigation": {
+      "templates": [
+        "PhoneApp"
+      ],
+      "configFiles": {
+        "Debug": "Config/CarPlay.xcconfig",
+        "Release": "Config/CarPlay.xcconfig"
+      },
+      "settings": {
+        "base": {
+          "INFOPLIST_FILE": "Config/CarPlay-Info.plist",
+          "CODE_SIGN_ENTITLEMENTS": "Config/CarPlayNavigation.entitlements",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) CARSTREAM_NAVIGATION_ADAPTER"
+        }
+      },
+      "sources": [
+        {
+          "path": "App"
+        },
+        {
+          "path": "Sources",
+          "excludes": [
+            "Diagnostics/**"
+          ]
+        }
+      ]
+    }
+  },
+  "schemes": {
+    "YolStream": {
+      "build": {
+        "targets": {
+          "YolStream": "all"
+        }
+      },
+      "run": {
+        "config": "Debug"
+      }
+    },
+    "YolStreamCarPlayNavigation": {
+      "build": {
+        "targets": {
+          "YolStreamCarPlayNavigation": "all"
+        }
+      },
+      "run": {
+        "config": "Debug"
+      }
+    }
+  }
+}

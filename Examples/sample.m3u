@@ -1,0 +1,3 @@
+#EXTM3U
+#EXTINF:-1 group-title="Example",Sample station
+https://example.invalid/sample/live.m3u8
